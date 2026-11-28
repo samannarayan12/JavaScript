@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const feedbackJson = '{"feedback":"Thank you for your help!"}';
+        const containsThank = (feedback) => feedback.toLowerCase().includes("thank");
+
+        try {
+            const feedbackData = JSON.parse(feedbackJson);
+            console.log(containsThank(feedbackData.feedback)
+                ? "Positive feedback received"
+                : "Feedback noted");
+        } catch (error) {
+            console.error("Could not parse feedback JSON:", error);
+        }
+    </script>
+</body>
+</html>
