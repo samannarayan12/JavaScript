@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const userJson = '{"name":"Alex","email":"alex@example.com","message":"Hello"}';
+
+        const User = () => {
+            try {
+                return JSON.parse(userJson);
+            } 
+            catch (error) {
+                console.error("Invalid JSON:", error.message);
+            }
+        };
+
+        User();
+    </script>
+</body>
+</html>
