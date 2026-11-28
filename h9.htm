@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <pre id="result"></pre>
+
+    <script>
+        function filterComment(comment) {
+            const cleanedComment = comment.replace(/\b(?:bad|ugly|stupid)\b/gi, "***");
+            const numberCount = (comment.match(/\b\d+\b/g) || []).length;
+            const capitalizedWordCount = (comment.match(/\b[A-Z][A-Za-z]*\b/g) || []).length;
+
+            return `Cleaned comment: ${cleanedComment}\n` +
+                `Number count: ${numberCount}\n` +
+                `Capitalized word count: ${capitalizedWordCount}`;
+        }
+
+        const comment = "I think this movie was BAD and 100% Stupid! But the Acting was Amazing and 3 actors were great.";
+        const result = filterComment(comment);
+        document.getElementById("result").textContent = result;
+        console.log(result);
+    </script>
+</body>
+</html>
