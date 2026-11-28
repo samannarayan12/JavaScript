@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Guessing Game</title>
+</head>
+<body>
+    <h1>Number Guessing Game</h1>
+    <script>
+        let chances = 0;
+        let guess;
+        let won = false;
+        let answer = 3;
+
+        while (chances < 5) {
+            guess = Number(prompt("Guess a number between 1 and 5:"));
+
+            if (!Number.isInteger(guess) || guess < 1 || guess > 5) {
+                alert("Invalid input");
+                continue;
+            }
+
+            chances++;
+
+            let numberWord;
+            switch (guess) {
+                case 1:
+                    numberWord = "One";
+                    break;
+                case 2:
+                    numberWord = "Two";
+                    break;
+                case 3:
+                    numberWord = "Three";
+                    break;
+                case 4:
+                    numberWord = "Four";
+                    break;
+                case 5:
+                    numberWord = "Five";
+                    break;
+            }
+            alert(`You entered: ${numberWord}`);
+
+            if (guess === answer) {
+                alert("You guessed it right!");
+                won = true;
+                break;
+            } else {
+                alert("Wrong guess. Try again.");
+            }
+        }
+
+        if (!won) {
+            alert("Game over");
+        }
+    </script>
+</body>
+</html>
