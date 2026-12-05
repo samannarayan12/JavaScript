@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Details</title>
+</head>
+<body>
+    <script>
+        class User {
+            constructor(name, age, email) {
+                this.name = name;
+                this.age = age;
+                this.email = email;
+            }
+
+            getName() {
+                return this.name;
+            }
+
+            getAge() {
+                return this.age;
+            }
+
+            getEmail() {
+                return this.email;
+            }
+
+            setEmail(email) {
+                if (email.includes("@")) {
+                    this.email = email;
+                    console.log("Email updated.");
+                } else {
+                    console.log("Invalid email.");
+                }
+            }
+        }
+
+        const user = new User("Alex Johnson", 28, "alex@example.com");
+        user.setEmail("alex.johnson@example.com");
+        user.setEmail("alex.johnson.example.com");
+
+        console.log("Name:", user.getName());
+        console.log("Age:", user.getAge());
+        console.log("Email:", user.getEmail());
+    </script>
+</body>
+</html>

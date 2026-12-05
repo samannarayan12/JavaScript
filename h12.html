@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback Form</title>
+</head>
+<body>
+    <h1>Feedback</h1>
+    <form id="feedbackForm">
+        <label for="name">Name:</label>
+        <input id="name" type="text"><br><br>
+
+        <label for="feedback">Feedback:</label>
+        <textarea id="feedback"></textarea><br><br>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <p id="feedbackDisplay" onmouseover="this.style.color='blue'" onmouseout="this.style.color='black'"></p>
+    <p id="confirmation" style="color: green"></p>
+
+    <script>
+        document.getElementById("feedbackForm").addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            document.getElementById("feedbackDisplay").textContent =
+                "Name: " + document.getElementById("name").value +
+                " - Feedback: " + document.getElementById("feedback").value;
+
+            var confirmation = document.getElementById("confirmation");
+            confirmation.textContent = "Thanks for your feedback!";
+            setTimeout(function () {
+                confirmation.textContent = "";
+            }, 5000);
+        });
+    </script>
+</body>
+</html>

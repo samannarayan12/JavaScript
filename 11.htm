@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        class Book {
+            constructor(title, author, price) {
+                this._title = title;
+                this._author = author;
+                this.price = price;
+            }
+
+            get title() {
+                return this._title;
+            }
+
+            get author() {
+                return this._author;
+            }
+
+            setPrice(price) {
+                if (typeof price === "number" && price > 0) {
+                    this.price = price;
+                } else {
+                    console.log("Price must be a number greater than 0.");
+                }
+            }
+        }
+
+        const book = new Book("The Hobbit", "J.R.R. Tolkien", 15);
+        book.setPrice(20);
+        book.setPrice(-5);
+
+        console.log("Title:", book.title);
+        console.log("Author:", book.author);
+        console.log("Price:", book.price);
+    </script>
+</body>
+</html>
